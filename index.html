@@ -1469,6 +1469,7 @@ const TOUR = {
       superadmin: 'أضف المشاريع واعتمدها، واحذف (أرشف) المشروع المُدخل خطأً من صفحته.',
       accountant: 'المشاريع المعتمدة هي التي يُصرف لها. افتح المشروع لتسجيل دفعة أو التوقيع على طلب الدعم.',
       entity: 'مشاريع جهتك: أضف مشروعاً جديداً بتكلفته المطلوبة، ثم تابع حالته واعتماده. وأكّد من صفحة المشروع استلام كل دفعة.' } },
+    { el: 'nav-itemtrack', title: 'متابعة البنود', text: 'حصر بنود المشاريع المعتمدة: كم اعتُمد من كل بند، وكم نُفّذ، وما بقي، مع الطباعة وExcel. وتبويب «النواقص» يجمع المشاريع التي تحتاج إكمال بنودها أو مراجعتها.' },
     { el: 'nav-reports', title: 'التقارير', text: {
       _: 'التقارير المرحلية والنهائية لكل مشروع، والمشاريع المنتهية بلا تقرير نهائي.',
       projects: 'اعتمد تقارير الجهات أو ارفضها بسبب، وتابع المشاريع المتأخرة بالتقرير النهائي.',
@@ -1514,6 +1515,8 @@ const TOUR = {
     dashboard: { _: 'غيّر السنة أو الجهة من الأعلى. اللوحة تُحفظ مؤقتاً 5 دقائق، فاضغط «تحديث» لأحدث الأرقام.', entity: 'ملخص مشاريع جهتك. اضغط «تحديث» لأحدث الأرقام.' },
     projects: { _: 'اكتب في البحث أو اختر الفلاتر ثم اضغط «بحث» أو Enter، و«مسح» يعيد الكل. أيقونات الصف: عرض، طباعة طلب الدعم، تعديل.',
       entity: 'أضف مشروعاً بزر «+ مشروع جديد». يبقى «جديد» حتى يعتمده موظف المشاريع، وتعدّل تكلفته المطلوبة قبل الاعتماد فقط.' },
+    itemtrack: { _: '«الحصر»: كل بند في كل مشروع معتمد، المعتمد منه والمنفّذ والمتبقي. اختر بنداً لترى مجموع كميته. و«النواقص»: المشاريع التي تحتاج إكمال بنودها أو مراجعتها.',
+      entity: 'بنود مشاريع جهتك المعتمدة: المعتمد والمنفّذ والمتبقي. تبويب «النواقص» يُظهر المشاريع التي تحتاج إكمال بنودها.' },
     reports: { _: 'في الأعلى المشاريع المنتهية بلا تقرير نهائي. فلتر «الحالة» يُظهر التقارير بانتظار الاعتماد.',
       entity: 'أضف التقرير من صفحة المشروع. النهائي يحتاج التكلفة والمستفيدين وتاريخ الاستلام ومرفقاً واحداً على الأقل.' },
     donors: 'افتح المتبرع لترى تبرعاته والمشاريع التي موّلها، ولإصدار «تقرير المتبرع».',
@@ -1722,12 +1725,12 @@ async function boot(user,pre){
   if(!ME.must_change){tourAuto();first.then(()=>vcPrefetch())}
 }
 /** ترتيب القائمة الجانبية = ترتيب المفاتيح هنا (العنصر الرابع 1 = صفحة لا تظهر في القائمة، مثل كشف الحساب) */
-const PAGES={dashboard:['لوحة الإدارة',()=>true,pgDashboard],projects:['المشاريع',()=>true,pgProjects],reports:['التقارير',()=>can('reports','view'),pgReports],
+const PAGES={dashboard:['لوحة الإدارة',()=>true,pgDashboard],projects:['المشاريع',()=>true,pgProjects],itemtrack:['متابعة البنود',()=>can('outputs','track'),pgItemTrack],itemgaps:['متابعة البنود: النواقص',()=>can('outputs','track'),pgItemGaps,1],reports:['التقارير',()=>can('reports','view'),pgReports],
  donors:['المتبرعون',()=>can('donors','view'),pgDonors],donations:['التبرعات',()=>can('donations','view'),pgDonations],payments:['الصرف والتحويلات',()=>can('payments','view'),pgPayments],balances:['أرصدة الحسابات',()=>can('balances','view'),pgBalances],balmoves:['كشف حساب',()=>can('balances','view'),pgStatement,1],transfers:['الحوالات',()=>can('payments','view'),pgTransfers],redirections:['إعادة التوجيه',()=>can('redirections','view'),pgRedirections],entities:['الجهات المنفذة',()=>true,pgEntities,1],
  users:['المستخدمون',()=>can('users','view'),pgUsers],audit:['سجل التدقيق',()=>can('audit','view'),pgAudit,1],notifications:['الإشعارات',()=>true,pgNotifs,1],backup:['النسخ الاحتياطي',()=>can('backup','view'),pgBackup,1],guide:['دليل المستخدم',()=>true,pgGuide,1],profile:['الإعدادات',()=>true,pgProfile]};
 /** أيقونات القائمة (خطوط بسيطة، لون النص نفسه) */
 const NAVI={dashboard:'<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',
- projects:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',reports:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+ projects:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',itemtrack:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/>',reports:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
  donors:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5c1.6.8 2.6 2.6 3 5.5"/>',donations:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
  payments:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>',balances:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',transfers:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
  redirections:'<path d="M4 7h10a4 4 0 0 1 0 8H8"/><path d="M11 12l-3 3 3 3"/>',entities:'<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/>',users:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
@@ -1744,7 +1747,7 @@ const SKEL='<div class="skel" role="status" aria-label="جارٍ التحميل�
 async function go(p){VC_NAV++;
   if(!PAGES[p]||!PAGES[p][1]())p='dashboard';location.hash=p;
   if(p!=='dashboard'&&document.body.classList.contains('dscreen'))dashScreen(0);
-  const navp=SET_PAGES.indexOf(p)!==-1?'profile':p;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===navp));
+  const navp=SET_PAGES.indexOf(p)!==-1?'profile':p==='itemgaps'?'itemtrack':p;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===navp));   // تبويب النواقص يُبقي «متابعة البنود» مميزة
   const ta=$('#tacts');if(ta)ta.innerHTML='';   // أزرار رأس الصفحة تضعها الصفحة نفسها (المشاريع)
   charts.forEach(c=>c.destroy());charts=[];$('#title').textContent=PAGES[p][0];$('#view').innerHTML=SKEL;
   try{await PAGES[p][2]();const h=hintHtml(p);if(h)$('#view').insertAdjacentHTML('afterbegin',h)}catch(e){$('#view').innerHTML=`<div class="note">${esc(e.message)}</div>`}
@@ -2042,7 +2045,7 @@ async function exportDash(){const d=DASH,k=d.kpis,rows=[];const A=(...a)=>rows.p
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='تقرير-الادارة-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove()}
 
 /* ---------- شريط البحث المشترك: البحث والفلاتر لا تُطبَّق إلا بزر «بحث» أو Enter ---------- */
-const FS={balances:{page:1},balmoves:{page:1},transfers:{page:1},redirections:{page:1},projects:{page:1},reports:{page:1},donors:{page:1},donations:{page:1},payments:{page:1},entities:{page:1},audit:{page:1}};
+const FS={itemtrack:{page:1},itemgaps:{page:1},balances:{page:1},balmoves:{page:1},transfers:{page:1},redirections:{page:1},projects:{page:1},reports:{page:1},donors:{page:1},donations:{page:1},payments:{page:1},entities:{page:1},audit:{page:1}};
 const optOf=o=>({v:o.id!==undefined?o.id:(o.v!==undefined?o.v:o),l:o.name!==undefined?o.name:(o.l!==undefined?o.l:o)});
 /** fields: [{k, label, type:'text'|'select'|'date', options, w}] ، right: أزرار تظهر بجانب الشريط */
 const SBF={};
@@ -2145,6 +2148,44 @@ listExport('transfers','payments','الحوالات','حوالات',[{h:'الر�
   {h:'الموزّع ($)',k:'distributed_usd',num:1,total:'distributed_usd'},{h:'المتبقي ($)',k:'remaining_usd',num:1,total:'remaining_usd'},{h:'المشاريع',k:'projects',num:1},{h:'الحالة',k:'dist_status'},{h:'المرفقات',k:'files',num:1}]);
 listExport('redirections','redirections','إعادة التوجيه','إعادة-توجيه',[{h:'الرمز',k:'id',num:1},{h:'التاريخ',k:'date'},{h:'من مشروع',k:'from_name'},{h:'إلى مشروع',k:'to_name'},{h:'الجهة المسؤولة',k:'entity_name'},{h:'المبلغ $',k:'amount_usd',num:1,total:'amount_usd'},
   {h:'المسدَّد $',k:'settled_usd',num:1,total:'settled_usd'},{h:'المتبقي $',k:'open_usd',num:1,total:'open_usd'},{h:'الحالة',k:'status'},{h:'السبب',k:'reason'}]);
+
+/* ---------- متابعة البنود: الحصر والنواقص (قراءة فقط؛ الخادم outputs.track وoutputs.gaps بنطاق المستخدم) ---------- */
+/** معاملات الصفحتين: السنة الافتراضية «منذ 2026» («كل السنوات» قيمة فارغة صريحة)، فيتطابق المعروض والمطبوع والمصدَّر */
+function itParams(pg){const F=FS[pg];if(F.year===undefined)F.year='from2026';return F}
+const itTabs=on=>`<div class="row noprint" style="margin-bottom:12px">${[['itemtrack','الحصر'],['itemgaps','النواقص']].map(([k,l])=>`<button class="btn sm${k===on?'':' sec'}" onclick="go('${k}')">${l}</button>`).join('')}</div>`;
+function itFields(pg,r){const f=[{k:'q',label:'بحث باسم المشروع أو رقمه…',desc:'بحث'}];
+  if(L.entities.length>1)f.push({k:'entity_id',label:'كل الجهات',desc:'الجهة',type:'select',options:L.entities});
+  f.push({k:'sector',label:'كل القطاعات',desc:'القطاع',type:'select',options:L.sectors},{k:'year',label:'كل السنوات',desc:'السنة',type:'select',options:[{v:'from2026',l:'منذ 2026'}].concat(L.years),w:130});
+  if(pg==='itemtrack')f.push({k:'item_id',label:'كل البنود',desc:'البند',type:'select',w:190,options:(L.outputItems||[]).map(i=>({v:i.id,l:i.name}))},
+    {k:'status',label:'كل حالات التنفيذ',desc:'حالة التنفيذ',type:'select',options:r.statuses||[],w:170},{k:'outlier',label:'كل تكاليف الوحدة',desc:'تكلفة الوحدة',type:'select',options:[{v:'1',l:'بعيدة عن المتوسط فقط'}],w:170});
+  else f.push({k:'type',label:'كل أنواع النواقص',desc:'نوع النقص',type:'select',options:r.types||[],w:240});
+  return f}
+const IT_COLORS={'منفّذ بالكامل':'var(--ok)','منفّذ جزئياً':'#b7791f','منفّذ بزيادة':'#b7791f','منفّذ خارج المعتمد':'var(--bad)'};
+const itPill=s=>`<span class="pill" style="white-space:nowrap;${IT_COLORS[s]?'color:'+IT_COLORS[s]+';border-color:'+IT_COLORS[s]:''}">${esc(s)}</span>`;
+const itProj=r=>`<span class="click" style="color:var(--pri);cursor:pointer" onclick="openProject(${Number(r.project_id)})">${esc(r.project_name||('#'+r.project_id))}</span><div class="who">${esc(r.project_no||('رمز '+r.project_id))}</div>`;
+const itMini=a=>`<div class="mini" style="margin-bottom:12px">${a.filter(Boolean).map(x=>`<div><b>${x[0]}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`;
+async function pgItemTrack(){const r=await apiC('outputs.track',itParams('itemtrack')),t=r.totals;
+  const diff=x=>x.cost_diff_pct===null?'—':`<span style="${x.outlier?'color:var(--bad);font-weight:700':''}">${x.cost_diff_pct>0?'+':''}${Number(x.cost_diff_pct)}%</span>`;
+  const rows=r.rows.map(x=>`<tr><td style="min-width:170px">${itProj(x)}</td><td>${esc(x.entity_name)}</td><td>${esc(x.fiscal_year)||'—'}</td><td style="min-width:120px"><b>${esc(x.item)}</b> <span class="who">${esc(x.unit)}</span></td>
+    <td class="num">${fmt(x.ap_qty)}</td><td class="num">${fmt(x.ex_qty)}</td><td class="num">${fmt(x.remaining_qty)}</td><td class="num">${x.pct===null?'—':Number(x.pct)+'%'}</td><td>${itPill(x.status)}</td>
+    <td class="num">${fmt(x.ap_unit_cost)}</td><td class="num">${fmt(x.avg_unit)}</td><td class="num">${diff(x)}</td><td class="num">${fmt(x.ap_total)}</td><td class="num">${fmt(x.ex_total)}</td></tr>`);
+  $('#view').innerHTML=`${itTabs('itemtrack')}<div class="card">${sbar('itemtrack',itFields('itemtrack',r),expBar('itemtrack'),{one:1})}
+  ${itMini([[fmt(t.projects),'مشروعاً'],[fmt(t.lines),'سطر بند'],t.item?[fmt(t.ap_qty)+' '+esc(t.unit),'الكمية المعتمدة من «'+t.item+'»']:null,t.item?[fmt(t.ex_qty)+' '+esc(t.unit),'الكمية المنفّذة']:null,[fmt(t.ap_total),'التكلفة المعتمدة $'],[fmt(t.ex_total),'التكلفة المنفّذة $'],[fmt(t.outliers),'تكلفة بعيدة عن المتوسط']])}
+  <div class="who" style="margin-bottom:8px">المشاريع المعتمدة فقط، والمنفّذ يُسجَّل مع التقرير النهائي. «الفرق» يقارن تكلفة الوحدة بمتوسط البند في المشاريع المعتمدة، ويظهر بالأحمر إن زاد أو نقص أكثر من ${Number(r.outlier_pct)}%. اختر بنداً لترى مجموع كميته.</div>
+  ${tbl(['المشروع','الجهة','السنة','البند','المعتمد','المنفّذ','المتبقي','الإنجاز','حالة التنفيذ','تكلفة الوحدة $','متوسط البند $','الفرق','التكلفة المعتمدة $','التكلفة المنفّذة $'],rows)}${pager('itemtrack',r,'سطراً')}</div>`}
+let IT_GT=[];
+function itGap(i){FS.itemgaps.type=IT_GT[Number(i)]||'';FS.itemgaps.page=1;go('itemgaps')}
+async function pgItemGaps(){const r=await apiC('outputs.gaps',itParams('itemgaps'));IT_GT=r.types||[];
+  const chips=(r.by_type||[]).map((x,i)=>`<button class="btn sm${FS.itemgaps.type===x.type?'':' sec'}" onclick="itGap(${Number(i)})">${esc(x.type)} <b>${fmt(x.count)}</b></button>`).join(' ');
+  const rows=r.rows.map(x=>`<tr><td style="min-width:170px">${itProj(x)}</td><td>${esc(x.entity_name)}</td><td>${esc(x.fiscal_year)||'—'}</td><td>${esc(x.type)}</td><td>${esc(x.detail)}</td></tr>`);
+  $('#view').innerHTML=`${itTabs('itemgaps')}<div class="card">${sbar('itemgaps',itFields('itemgaps',r),expBar('itemgaps'),{one:1})}
+  <div class="row noprint" style="margin-bottom:10px;flex-wrap:wrap;gap:6px">${chips}</div>
+  <div class="who" style="margin-bottom:8px">ما يحتاج إكمالاً أو مراجعة في المشاريع المعتمدة: افتح المشروع وأكمل «بنود المشروع». فرق المجموع يظهر إن زاد على دولار واحد، وتكلفة الوحدة إن بعدت عن متوسط البند أكثر من ${Number(r.outlier_pct)}%.</div>
+  ${tbl(['المشروع','الجهة','السنة','النقص','التفاصيل'],rows)}${pager('itemgaps',r,'نقصاً')}</div>`}
+listExport('itemtrack','outputs','حصر بنود المشاريع','حصر-البنود',[{h:'رمز المشروع',k:'project_id',num:1},{h:'رقم المشروع',k:'project_no'},{h:'المشروع',k:'project_name'},{h:'الجهة',k:'entity_name'},{h:'القطاع',k:'sector'},{h:'السنة',k:'fiscal_year'},{h:'البند',k:'item'},{h:'الوحدة',k:'unit'},
+  {h:'الكمية المعتمدة',k:'ap_qty',num:1},{h:'الكمية المنفّذة',k:'ex_qty',num:1},{h:'المتبقي',k:'remaining_qty',num:1},{h:'الإنجاز %',k:'pct',num:1},{h:'حالة التنفيذ',k:'status'},
+  {h:'تكلفة الوحدة $',k:'ap_unit_cost',num:1},{h:'متوسط البند $',k:'avg_unit',num:1},{h:'الفرق عن المتوسط %',k:'cost_diff_pct',num:1},{h:'التكلفة المعتمدة $',k:'ap_total',num:1,total:'ap_total'},{h:'التكلفة المنفّذة $',k:'ex_total',num:1,total:'ex_total'}]);
+listExport('itemgaps','outputs','نواقص بنود المشاريع','نواقص-البنود',[{h:'رمز المشروع',k:'project_id',num:1},{h:'رقم المشروع',k:'project_no'},{h:'المشروع',k:'project_name'},{h:'الجهة',k:'entity_name'},{h:'القطاع',k:'sector'},{h:'السنة',k:'fiscal_year'},{h:'النقص',k:'type'},{h:'التفاصيل',k:'detail'}]);
 
 /* ---------- المشاريع ---------- */
 /** أيقونات صغيرة (SVG) لأزرار الصفوف */
