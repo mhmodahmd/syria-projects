@@ -222,7 +222,7 @@ td.ncell{max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellips
 .empty{color:var(--mut);padding:14px;text-align:center}
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 18px;border-radius:10px;z-index:99;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 #printArea{display:none}
-.ctwrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:14px;margin:8px 0}.ctwrap.ro{grid-template-columns:minmax(0,1fr)}.ctform{max-height:72vh;overflow:auto;padding-left:6px}.ctprev{max-height:72vh;overflow:auto;background:#e9ecef;padding:10px;border-radius:10px}.ctprev .ctp{max-width:200mm;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.ctwrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:14px;margin:8px 0}.ctwrap.ro{grid-template-columns:minmax(0,1fr)}.ctform{max-height:72vh;overflow:auto;padding-left:6px}.ctprev{max-height:72vh;overflow:auto;background:#e9ecef;padding:10px;border-radius:10px}.ctprev .ctfit{position:relative;margin:0 auto;box-shadow:0 2px 10px rgba(0,0,0,.15);overflow:hidden}.ctprev .ctfit .ctpage{transform-origin:top right}.ctbgopt{display:inline-flex;gap:6px;align-items:center;font-weight:600}.ctbgopt input{width:auto;height:auto}
 .ctf{display:block;margin:6px 0}.ctf span{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}.ctf textarea,.ctclr textarea{height:auto;min-height:44px;padding:8px 12px}.ctg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ctg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ctcls{margin:4px 0}.ctclr{display:flex;gap:6px;align-items:flex-start;margin:4px 0}@media(max-width:900px){.ctwrap{grid-template-columns:minmax(0,1fr)}.ctform,.ctprev{max-height:none}}
 @media print{html,body{background:#fff!important}}
 .bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--ok)}
@@ -1487,7 +1487,7 @@ const TOUR = {
       superadmin: 'أضف المشاريع واعتمدها، واحذف (أرشف) المشروع المُدخل خطأً من صفحته.',
       accountant: 'المشاريع المعتمدة هي التي يُصرف لها. افتح المشروع لتسجيل دفعة أو التوقيع على طلب الدعم.',
       entity: 'مشاريع جهتك: أضف مشروعاً جديداً بتكلفته المطلوبة، ثم تابع حالته واعتماده. وأكّد من صفحة المشروع استلام كل دفعة.' } },
-    { el: 'nav-tasks', title: 'المهام', text: 'مهام العمل بين الموظفين: أنشئ مهمة وأسندها لزميل بتاريخ استحقاق، واربطها بمشروع أو متبرع أو اتركها عامة. اعرضها كانبان واسحب البطاقة بين الأعمدة، أو أسطراً. يصلك إشعار حين تُسند إليك مهمة، والمتأخرة تظهر في «يحتاج انتباهك» وفي الملخص اليومي.' },
+    { el: 'nav-tasks', title: 'المهام', text: 'مهام العمل بين الموظفين: أنشئ مهمة وأسندها لزميل بتاريخ استحقاق، واربطها بمشروع أو متبرع أو اتركها عامة، وأرفق بها ملفات. لا يراها إلا أنت والمسؤول عنها. اعرضها كانبان واسحب البطاقة بين الأعمدة، أو أسطراً. يصلك إشعار حين تُسند إليك مهمة، والمتأخرة تظهر في «يحتاج انتباهك» وفي الملخص اليومي.' },
     { el: 'nav-itemtrack', title: 'متابعة البنود', text: 'حصر بنود المشاريع المعتمدة: كم اعتُمد من كل بند، وكم نُفّذ، وما بقي، مع الطباعة وExcel. وتبويب «النواقص» يجمع المشاريع التي تحتاج إكمال بنودها أو مراجعتها.' },
     { el: 'nav-reports', title: 'التقارير', text: {
       _: 'التقارير المرحلية والنهائية لكل مشروع، والمشاريع المنتهية بلا تقرير نهائي.',
@@ -1534,7 +1534,7 @@ const TOUR = {
     dashboard: { _: 'غيّر السنة أو الجهة من الأعلى. اللوحة تُحفظ مؤقتاً 5 دقائق، فاضغط «تحديث» لأحدث الأرقام.', entity: 'ملخص مشاريع جهتك. اضغط «تحديث» لأحدث الأرقام.' },
     projects: { _: 'اكتب في البحث أو اختر الفلاتر ثم اضغط «بحث» أو Enter، و«مسح» يعيد الكل. أيقونات الصف: عرض، طباعة طلب الدعم، تعديل.',
       entity: 'أضف مشروعاً بزر «+ مشروع جديد». يبقى «جديد» حتى يعتمده موظف المشاريع، وتعدّل تكلفته المطلوبة قبل الاعتماد فقط.' },
-    tasks: 'اختر «مهامي» لترى ما أُسند إليك. اسحب البطاقة إلى عمود آخر لتغيير حالتها (وعلى الجوال: «نقل إلى…» على البطاقة)، واضغطها لتعديلها. المنجزة والملغاة تظهر لآخر 30 يوماً، والأقدم بفلتر «كل المنجزة والملغاة».',
+    tasks: 'ترى هنا المهام التي أنشأتها أو أُسندت إليك فقط (لا يراها غيركما). اختر «المسندة إليّ» أو «أنشأتها» للتصفية. اسحب البطاقة إلى عمود آخر لتغيير حالتها (وعلى الجوال: «نقل إلى…» على البطاقة)، واضغطها لتعديلها. المنجزة والملغاة تظهر لآخر 30 يوماً، والأقدم بفلتر «كل المنجزة والملغاة».',
     itemtrack: { _: '«الحصر»: كل بند في كل مشروع معتمد، المعتمد منه والمنفّذ والمتبقي. اختر بنداً لترى مجموع كميته. و«النواقص»: المشاريع التي تحتاج إكمال بنودها أو مراجعتها.',
       entity: 'بنود مشاريع جهتك المعتمدة: المعتمد والمنفّذ والمتبقي. تبويب «النواقص» يُظهر المشاريع التي تحتاج إكمال بنودها.' },
     reports: { _: 'في الأعلى المشاريع المنتهية بلا تقرير نهائي. فلتر «الحالة» يُظهر التقارير بانتظار الاعتماد.',
@@ -1608,7 +1608,7 @@ const can=(r,a)=>L&&L.perms[r]&&L.perms[r].indexOf(a)!==-1;
  * بعد الدخول تُجهَّز الصفحة الأولى لكل صفحات القوائم المسموحة بطلب واحد مجمَّع (prefetch في Api.gs).
  * إجراء الكتابة الناجح (VC_WRITE = WRITE_ACTIONS في Api.gs، واختبار يُبقيهما متطابقتين) يمسح الصفحات التي قرأت جدولاً كتبه
  * (deps من رد القراءة وtouched من رد الكتابة)، ثم تُجهَّز من جديد بطلب مجمَّع؛ والخروج يمسح الذاكرة كلها */
-const VC_WRITE=new Set(['contracts.save','tasks.create','tasks.update','tasks.move','tasks.archive','changePassword','notifications.read','profile.avatar','projects.create','projects.update','projects.archive','projects.sign','profile.signature','profile.guide','entities.create','entities.update','entities.archive','files.upload','files.archive','reports.review','reports.create','reports.update','reports.archive','donors.statement','donorfile.get','donors.create','donors.update','donors.archive','donors.merge','donors.unmerge','donors.report','donations.create','donations.report','donations.update','donations.archive','allocations.create','allocations.update','allocations.archive','transfers.create','transfers.update','transfers.distribute','transfers.link','transfers.upload','transfers.archive','transfers.fund','transfers.releaseFunding','redirections.create','redirections.approve','redirections.reject','redirections.settle','redirections.finalize','redirections.archive','passthroughs.create','passthroughs.approve','passthroughs.reject','passthroughs.archive','payments.confirm','payments.setrate','payments.create','payments.update','payments.archive','outputs.addItem','outputs.updateItem','outputs.set','balances.create','balances.update','balances.move','balances.transfer','balances.cancelExpense','balances.setStart','balances.archive','users.create','users.update','users.setdenied','users.setgranted','users.reset','users.archive']);
+const VC_WRITE=new Set(['contracts.save','tasks.create','tasks.update','tasks.move','tasks.archive','tasks.upload','tasks.deleteFile','changePassword','notifications.read','profile.avatar','projects.create','projects.update','projects.archive','projects.sign','profile.signature','profile.guide','entities.create','entities.update','entities.archive','files.upload','files.archive','reports.review','reports.create','reports.update','reports.archive','donors.statement','donorfile.get','donors.create','donors.update','donors.archive','donors.merge','donors.unmerge','donors.report','donations.create','donations.report','donations.update','donations.archive','allocations.create','allocations.update','allocations.archive','transfers.create','transfers.update','transfers.distribute','transfers.link','transfers.upload','transfers.archive','transfers.fund','transfers.releaseFunding','redirections.create','redirections.approve','redirections.reject','redirections.settle','redirections.finalize','redirections.archive','passthroughs.create','passthroughs.approve','passthroughs.reject','passthroughs.archive','payments.confirm','payments.setrate','payments.create','payments.update','payments.archive','outputs.addItem','outputs.updateItem','outputs.set','balances.create','balances.update','balances.move','balances.transfer','balances.cancelExpense','balances.setStart','balances.archive','users.create','users.update','users.setdenied','users.setgranted','users.reset','users.archive']);
 const VC=new Map(),VC_FLY=new Map(),VC_MAX=400;let VC_EPOCH=0,VC_SKIP=0,VC_NAV=0,VC_BUSY=0,VC_PFT=null,VC_WN=0;
 /** تُمسح مع أي حفظ: كاش اللوحة في الخادم (5 دقائق) لا يتبع الجداول، فلا نعرف ما تقرؤه */
 const VC_ANYWRITE=new Set(['dashboard','dashboard.tab']);
@@ -2589,21 +2589,26 @@ function ctDraft(r){const P=r.facts.project,E=r.facts.entity,D=r.defaults,date=c
     clauses_title:D.clauses_title,clauses:D.clauses.concat(['يتعهد الطرف الثاني بتنفيذ المشروع خلال '+(dur||'…')+' من استلام المبلغ.']),spec_intro:D.spec_intro,
     type:P.type||P.sector||'',license:P.license_no||'',details:(P.name||'')+ben,duration:dur,amount:k?k+' د.ك':'',notes,
     total:k?k+' دينار كويتي':'',words:k?arWords(P.approved_kwd):'',footer:D.footer},ctDates(date),{_date:date})}
-const CT_CSS=`<style>.ctp{font-family:Cairo,sans-serif;color:#000;background:#fff;direction:rtl;text-align:right;font-size:14.5px;line-height:1.85;padding:4mm 6mm}
-.ctp .cthd{display:flex;align-items:center;gap:14px}.ctp .ctlogo{height:92px;width:auto}.ctp .ctnm{flex:1;text-align:center}.ctp .ctbs{font-size:12px;color:#000}
-.ctp .ctorg{font-size:34px;font-weight:800;color:#d71920;line-height:1.35}.ctp .ctdt{margin:10px 0 4px;font-size:14px}
-.ctp .ctdt b{display:inline-block;min-width:58px;border-bottom:1px dotted #555;text-align:center;margin:0 4px;font-weight:700}.ctp .ctr2{display:flex;justify-content:space-between;gap:10px}
-.ctp .ctt{text-align:center;font-size:22px;font-weight:800;text-decoration:underline;margin:12px 0 8px}.ctp .ctl{margin:2px 0;font-weight:700}
-.ctp .ctcl{margin:0}.ctp .ctcl div{margin:3px 0;font-weight:700;white-space:pre-wrap}.ctp table.ctb{width:100%;border-collapse:collapse;margin-top:4px;font-size:13.5px;border:1px solid #000}
+/** ورقة الجمعية الرسمية (tools/letterhead): صفحة A4 ممسوحة 1628×2298 بكسل (≈0.129 مم لكل بكسل)، تُطلب من الخادم عند فتح العقد.
+ *  مواضع التاريخ والرقم بالمليمتر فوق السطور المنقّطة في الورقة نفسها، والنص بين الرأس والتذييل؛ فيُطبع العقد على الخلفية،
+ *  أو بدونها على ورق الجمعية المطبوع بالمواضع نفسها (CT_BG). الطباعة بمقياس 100% */
+let CT_LH='',CT_BG=true;
+const CT_POS={h_day:[172.9,49.4,12.9],h_month:[140.6,49.4,25.8],h_year:[112.9,49.4,20.9],g_day:[172.9,58.4,14.2],g_month:[141.6,58.4,24.8],g_year:[113.1,58.4,21.1],no:[9.9,58.4,41.7]};
+const CT_FS=14.5;
+const CT_CSS=`<style>.ctpage{position:relative;width:210mm;height:296.5mm;overflow:hidden;background:#fff;color:#000;direction:rtl;text-align:right;font-family:Cairo,sans-serif}
+.ctpage .ctlh{position:absolute;left:0;top:0;width:210mm;height:296.5mm;display:block}.ctpage.ghost .ctlh{opacity:.3}
+.ctpage .ctv{position:absolute;height:6mm;line-height:6mm;text-align:center;font-size:14px;font-weight:700;white-space:nowrap}
+.ctpage .ctbody{position:absolute;top:71mm;left:13mm;right:13mm;bottom:15mm;overflow:hidden;line-height:1.8}
+.ctp .ctt{text-align:center;font-size:1.5em;font-weight:800;text-decoration:underline;margin:0 0 6px}.ctp .ctl{margin:2px 0;font-weight:700}
+.ctp .ctcl{margin:0}.ctp .ctcl div{margin:3px 0;font-weight:700;white-space:pre-wrap}.ctp table.ctb{width:100%;border-collapse:collapse;margin-top:4px;font-size:.93em;border:1px solid #000}
 .ctp .ctb th,.ctp .ctb td{border:1px solid #000;padding:5px;text-align:center;vertical-align:top;color:#000;background:#fff;font-weight:700}.ctp .ctb th{background:#f8eeee}
-.ctp .ctb .ctnote{white-space:pre-wrap;font-size:12.5px}.ctp .ctb .cttot{font-size:15px}.ctp .ctsg{display:flex;justify-content:space-around;margin-top:22px;min-height:110px;font-weight:800;font-size:16px}
-.ctp .ctft{border-top:2px solid #d71920;margin-top:14px;padding-top:6px;text-align:center;font-size:13px}</style>`;
-/** نص العقد كما يُطبع (كل قيمة مهرَّبة) */
-function ctHtml(d){const e=esc,cl=d.clauses||[];
-  return `<div class="ctp"><div class="cthd"><img class="ctlogo" src="${LOGO}" alt=""><div class="ctnm"><div class="ctbs">بسم الله الرحمن الرحيم</div><div class="ctorg">${e(d.p1_name)}</div></div></div>
-<div class="ctdt"><div><span>التاريخ</span><b>${e(d.h_day)}</b><span>من</span><b>${e(d.h_month)}</b><span>سنة</span><b>${e(d.h_year)}</b><span>هـ</span></div>
-<div class="ctr2"><div><span>الموافق</span><b>${e(d.g_day)}</b><span>من</span><b>${e(d.g_month)}</b><span>سنة</span><b>${e(d.g_year)}</b><span>م</span></div><div><span>الرقم</span><b>${e(d.no)}</b></div></div></div>
-<div class="ctt">${e(d.title)}</div>
+.ctp .ctb .ctnote{white-space:pre-wrap;font-size:.92em}.ctp .ctb .cttot{font-size:1.03em}.ctp .ctsg{display:flex;justify-content:space-around;margin-top:22px;min-height:100px;font-weight:800;font-size:1.1em}</style>`;
+/** نص العقد كما يُطبع (كل قيمة مهرَّبة). o: {bg: الخلفية ظاهرة، ghost: باهتة (المعاينة حين تُطبع بدونها)، lh: الصورة، fs: حجم الخط بعد الملاءمة} */
+function ctHtml(d,o){o=o||{};const e=esc,cl=d.clauses||[],fs=Number(o.fs)||CT_FS;
+  const v=(k,t)=>{const q=CT_POS[k];return `<div class="ctv" style="left:${q[0]}mm;top:${q[1]}mm;width:${q[2]}mm">${e(t)}</div>`};
+  const bg=o.lh&&(o.bg||o.ghost)?`<img class="ctlh" src="${o.lh}" alt="">`:'';
+  return `<div class="ctpage ctp${o.ghost&&!o.bg?' ghost':''}">${bg}${v('h_day',d.h_day)}${v('h_month',d.h_month)}${v('h_year',d.h_year?d.h_year+' هـ':'')}${v('g_day',d.g_day)}${v('g_month',d.g_month)}${v('g_year',d.g_year?d.g_year+' م':'')}${v('no',d.no)}
+<div class="ctbody" style="font-size:${fs}px"><div class="ctt">${e(d.title)}</div>
 <p class="ctl">الطرف الأول : ${e(d.p1_name)}${d.p1_rep?' – ويمثلها الأخ / '+e(d.p1_rep):''}.</p>
 <p class="ctl">الطرف الثاني : ${e(d.p2_name)}${d.p2_address?' عنوانها: '+e(d.p2_address):''}.</p>
 ${d.p2_reg?`<p class="ctl">رقم التسجيل في المنظومة: ${e(d.p2_reg)}</p>`:''}<p class="ctl">${e(d.clauses_title)}</p>
@@ -2611,8 +2616,14 @@ ${d.p2_reg?`<p class="ctl">رقم التسجيل في المنظومة: ${e(d.p2
 <table class="ctb"><thead><tr><th>نوع المشروع</th><th>رقم الترخيص</th><th>التفاصيل</th><th>مدة تنفيذ المشروع</th><th>المبلغ</th><th>ملاحظات</th></tr></thead>
 <tbody><tr><td>${e(d.type)}</td><td>${e(d.license)}</td><td>${e(d.details)}</td><td>${e(d.duration)}</td><td>${e(d.amount)}</td><td class="ctnote">${e(d.notes)}</td></tr>
 <tr><th>اجمالي المبلغ</th><td colspan="5" class="cttot">${e(d.total)}<br>${e(d.words)}</td></tr></tbody></table>
-<div class="ctsg"><div>توقيع الطرف الأول</div><div>توقيع الطرف الثاني</div></div><div class="ctft">${e(d.footer)}</div></div>`}
-async function openContract(id){id=Number(id);let r;try{r=await api('contracts.get',{project_id:id})}catch(e){alert(e.message);return}
+<div class="ctsg"><div>توقيع الطرف الأول</div><div>توقيع الطرف الثاني</div></div></div></div>`}
+/** ملاءمة النص لمساحة الورقة بين الرأس والتذييل: يُصغَّر الخط حتى لا يتجاوزها (حد أدنى 10px)، ويُحفظ الحجم للطباعة */
+function ctFit(page){const b=page&&page.querySelector('.ctbody');if(!b)return CT_FS;let f=CT_FS;b.style.fontSize=f+'px';
+  while(b.scrollHeight>b.clientHeight+1&&f>10){f=Math.round((f-0.5)*10)/10;b.style.fontSize=f+'px'}return f}
+/** صورة الورقة مرة واحدة في الجلسة، رابط blob قصير (لا يُعاد فك 270KB مع كل حرف يُكتب في المحرر) */
+async function ctLoadLH(){if(CT_LH)return CT_LH;try{const r=await api('contracts.letterhead',{},{silent:true});const bin=atob(r.jpg),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);CT_LH=URL.createObjectURL(new Blob([u],{type:'image/jpeg'}))}catch(e){CT_LH=''}return CT_LH}
+function ctBg(on){CT_BG=!!on;ctPrev()}
+async function openContract(id){id=Number(id);let r;const lh=ctLoadLH();try{r=await api('contracts.get',{project_id:id})}catch(e){alert(e.message);return}await lh;
   const d=r.saved?Object.assign({},r.saved.data):ctDraft(r);
   CT={id,r,d,date:r.saved&&r.saved.contract_date?String(r.saved.contract_date).slice(0,10):d._date||ctToday(),auto:!r.saved,mw:!!r.saved,mt:!!r.saved,dirty:false};delete CT.d._date;
   if(!Array.isArray(CT.d.clauses))CT.d.clauses=[];ctRender()}
@@ -2628,12 +2639,16 @@ function ctRender(){const r=CT.r,ro=!r.can_issue,sv=r.saved;
    ${ctI('clauses_title','عنوان البنود')}<div class="ctcls">${CT.d.clauses.map((c,i)=>`<div class="ctclr"><textarea rows="2" data-i="${i}" oninput="ctIn(this)" aria-label="البند ${i+1}">${esc(c)}</textarea><button type="button" class="btn bad sm" title="حذف البند" onclick="ctDel(${Number(i)})">×</button></div>`).join('')}</div>
    <button type="button" class="btn sec sm" onclick="ctAdd()">+ بند</button>
    ${ctI('spec_intro','سطر المواصفات')}${ctI('type','نوع المشروع')}${ctI('license','رقم الترخيص')}${ctI('details','التفاصيل',2)}${ctI('duration','مدة تنفيذ المشروع')}${ctI('amount','المبلغ')}${ctI('notes','ملاحظات',4)}
-   ${ctI('total','إجمالي المبلغ')}${ctI('words','الإجمالي كتابةً',2)}${ctI('footer','التذييل',2)}</div>`;
+   ${ctI('total','إجمالي المبلغ')}${ctI('words','الإجمالي كتابةً',2)}</div>`;
+  const bgopt=`<label class="ctbgopt"><input type="checkbox" ${CT_BG?'checked':''} onchange="ctBg(this.checked)"> طباعة على خلفية ورق الجمعية</label><span class="who">${CT_LH?'أزل العلامة للطباعة على ورق الجمعية المطبوع (المواضع نفسها). اطبع بمقياس 100%، بلا «ملاءمة للصفحة».':'تعذّر تحميل صورة ورق الجمعية: يُطبع العقد بلا خلفية، ومواضعه على ورق الجمعية المطبوع.'}</span>`;
   const btns=`<div class="row">${ro?'':`<button type="button" class="btn" onclick="ctSave(1)">حفظ وطباعة</button><button type="button" class="btn sec" onclick="ctSave(0)">حفظ</button><button type="button" class="btn sec" onclick="ctReset()">إعادة التعبئة من بيانات المشروع</button>`}${ro&&sv?'<button type="button" class="btn" onclick="ctPrint()">طباعة / PDF</button>':''}<button type="button" class="btn sec" onclick="ctBack()">رجوع إلى المشروع</button></div>`;
-  modal(`<div class="mh"><h2>عقد تنفيذ المشروع</h2><button type="button" class="x" aria-label="إغلاق" onclick="ctBack()">×</button></div>${info}${warn}${ro&&!sv?'<div class="note">لم يُنشأ عقد لهذا المشروع بعد.</div>':`<div class="ctwrap${ro?' ro':''}">${form}<div class="ctprev" id="ctprev">${CT_CSS}${ctHtml(CT.d)}</div></div>`}${btns}`,'xl')}
+  modal(`<div class="mh"><h2>عقد تنفيذ المشروع</h2><button type="button" class="x" aria-label="إغلاق" onclick="ctBack()">×</button></div>${info}${warn}${ro&&!sv?'<div class="note">لم يُنشأ عقد لهذا المشروع بعد.</div>':`<div class="ctwrap${ro?' ro':''}">${form}<div class="ctprev" id="ctprev"></div></div><div class="row noprint">${bgopt}</div>`}${btns}`,'xl');ctPrev()}
 /** سطر العقد في صفحة المشروع */
 function ctSum(c){if(!c)return 'لم يُنشأ بعد';return c.contract_no+(c.contract_date?' بتاريخ '+String(c.contract_date).slice(0,10):'')+' — آخر تعديل: '+(c.updated_by||'')+(c.stale?' ⚠ مبلغ العقد ('+fmt(c.amount_kwd)+' د.ك) يختلف عن المعتمد بالدينار الحالي، راجعه واحفظه من جديد':'')}
-function ctPrev(){const p=$('#ctprev');if(p)p.innerHTML=CT_CSS+ctHtml(CT.d)}
+/** المعاينة: الصفحة بحجمها الحقيقي مصغَّرة إلى عرض اللوحة، والخلفية باهتة إن كانت الطباعة بدونها */
+function ctPrev(){const p=$('#ctprev');if(!p)return;p.innerHTML=CT_CSS+'<div class="ctfit">'+ctHtml(CT.d,{bg:CT_BG,ghost:1,lh:CT_LH})+'</div>';
+  const pg=p.querySelector('.ctpage'),fit=p.querySelector('.ctfit');CT.fs=ctFit(pg);const sc=Math.min(1,(p.clientWidth-20)/pg.offsetWidth)||1;
+  pg.style.transform='scale('+sc+')';fit.style.width=pg.offsetWidth*sc+'px';fit.style.height=pg.offsetHeight*sc+'px'}
 function ctSet(k,v){CT.d[k]=v;const el=document.querySelector('.ctform [data-k="'+k+'"]');if(el&&el!==document.activeElement)el.value=v}
 function ctIn(el){CT.dirty=true;const k=el.dataset.k;
   if(k===undefined){CT.d.clauses[Number(el.dataset.i)]=el.value;ctPrev();return}
@@ -2651,7 +2666,7 @@ async function ctSave(pr){let r;try{r=await once('ct'+CT.id,()=>api('contracts.s
   if(!r)return;CT.d.no=r.contract_no;ctSet('no',r.contract_no);CT.dirty=false;CT.auto=false;
   CT.r.saved=Object.assign({},CT.r.saved||{},{contract_no:r.contract_no,contract_date:CT.date,data:CT.d,updated_at:new Date(Date.now()+3*3600000).toISOString().replace('T',' ').slice(0,16),updated_by:ME.full_name||ME.username});
   toast('حُفظ العقد '+r.contract_no);ctRender();if(pr)ctPrint()}
-function ctPrint(){$('#printArea').innerHTML='<style>@page{size:A4 portrait;margin:9mm}</style>'+CT_CSS+ctHtml(CT.d);setTimeout(()=>window.print(),200)}
+function ctPrint(){$('#printArea').innerHTML='<style>@page{size:A4 portrait;margin:0}@media print{html,body{margin:0!important;padding:0!important}}</style>'+CT_CSS+ctHtml(CT.d,{bg:CT_BG,lh:CT_LH,fs:CT.fs});setTimeout(()=>window.print(),200)}
 function ctBack(){if(CT&&CT.dirty&&!confirm('في العقد تعديلات غير محفوظة. الخروج دون حفظ؟'))return;const id=CT.id;CT=null;openProject(id)}
 async function archive(r,id){if(!confirm(r==='projects'?'حذف المشروع؟ يُؤرشف ولا يُحذف نهائياً، ويمكن استعادته من ورقة البيانات.':'أرشفة السجل؟ لا يُحذف نهائياً ويمكن استعادته من الإدارة.'))return;
   try{await api(r+'.archive',{id})}catch(e){alert(e.message);return}
@@ -3033,7 +3048,7 @@ const tkDue=t=>t.due?`<span class="${t.overdue?'tlate':''}">${esc(t.due)}${t.ove
 async function pgTasks(){const r=await apiC('tasks.list',PQ.tasks());TASK_LAST=r;tkReg(r.rows);
   const users=L.taskUsers||[];
   const fields=[{k:'q',label:'بحث في العنوان والتفاصيل…'},
-    {k:'assignee',label:'كل الموظفين',type:'select',options:[{v:'me',l:'مهامي'},{v:'mine',l:'أنشأتها'},{v:'none',l:'بلا مسؤول'}].concat(users.map(u=>({v:u.id,l:u.name})))},
+    {k:'assignee',label:'كل مهامي',type:'select',options:[{v:'me',l:'المسندة إليّ'},{v:'mine',l:'أنشأتها'},{v:'none',l:'بلا مسؤول'}].concat(users.map(u=>({v:u.id,l:u.name})))},
     {k:'status',label:'كل الحالات',type:'select',options:L.taskStatuses||[]},{k:'priority',label:'كل الأولويات',type:'select',options:L.taskPriorities||[]},
     {k:'link_type',label:'كل الارتباطات',type:'select',options:Object.keys(TASK_LINK_L).map(k=>({v:k,l:TASK_LINK_L[k]})).concat([{v:'none',l:'عامة'}])},
     {k:'overdue',label:'كل المواعيد',type:'select',options:[{v:'1',l:'المتأخرة فقط'}]},
@@ -3051,7 +3066,7 @@ function tkRender(){const r=TASK_LAST,b=$('#tkbody'),sg=$('#tkseg');if(!r||!b)re
 function tkCard(t){const S=L.taskStatuses||[];
   return `<div class="kcard${t.overdue?' late':''}${t.priority==='عاجلة'?' urg':''}"${t.can_edit?` draggable="true" ondragstart="kStart(event,${Number(t.id)})"`:''} onclick="openTask(${Number(t.id)})">
   <div class="kt">${t.priority==='عاجلة'?'<span class="kurg">عاجلة</span> ':''}${esc(t.title)}</div>${t.link_label?`<div class="kl">${esc(t.link_label)}</div>`:''}
-  <div class="km"><span>${esc(t.assignee_name||'بلا مسؤول')}</span>${t.due?`<span class="kd${t.overdue?' tlate':''}" title="${t.overdue?'متأخرة':'الاستحقاق'}">${esc(t.due)}</span>`:''}</div>
+  <div class="km"><span>${esc(t.assignee_name||'بلا مسؤول')}${t.files&&t.files.length?` <span class="kf" title="مرفقات">📎 ${Number(t.files.length)}</span>`:''}</span>${t.due?`<span class="kd${t.overdue?' tlate':''}" title="${t.overdue?'متأخرة':'الاستحقاق'}">${esc(t.due)}</span>`:''}</div>
   ${t.can_edit?`<select class="kmv" aria-label="نقل المهمة" onclick="event.stopPropagation()" onchange="taskMove(${Number(t.id)},this.selectedIndex-1)"><option>نقل إلى…</option>${S.map(s=>`<option${s===t.status?' disabled':''}>${esc(s)}</option>`).join('')}</select>`:''}</div>`}
 function kStart(e,id){K_DRAG=Number(id);e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',String(K_DRAG))}catch(x){}}
 function kOver(e){if(!K_DRAG)return;e.preventDefault();e.currentTarget.classList.add('over')}
@@ -3068,19 +3083,27 @@ function taskNew(d,lid){const lt=lid?(d?'donor':'project'):'';TASK_BACK.k=lt;TAS
 function openTask(id){TASK_BACK.k='';TASK_BACK.id=0;tkOpen(id)}
 function tkOpen(id){const t=TASKS[Number(id)];if(!t)return;
   if(t.can_edit){taskForm(t);return}
-  modal(`<h2>${esc(t.title)}</h2><div class="kv"><b>الحالة</b><span>${tkStat(t)}</span><b>المسؤول</b><span>${esc(t.assignee_name||'—')}</span><b>الاستحقاق</b><span>${tkDue(t)}</span><b>الأولوية</b><span>${esc(t.priority)}</span><b>مرتبطة بـ</b><span>${esc(t.link_label||'عامة')}</span><b>أنشأها</b><span>${esc(t.creator_name)}</span><b>التفاصيل</b><span>${esc(t.details||'—')}</span><b>الملاحظات</b><span>${esc(t.notes||'—')}</span></div><div class="note">يعدّل المهمة المسؤول عنها ومن أنشأها والإدارة.</div><div class="row"><button class="btn sec" onclick="closeModal()">إغلاق</button></div>`)}
+  modal(`<h2>${esc(t.title)}</h2><div class="kv"><b>الحالة</b><span>${tkStat(t)}</span><b>المسؤول</b><span>${esc(t.assignee_name||'—')}</span><b>الاستحقاق</b><span>${tkDue(t)}</span><b>الأولوية</b><span>${esc(t.priority)}</span><b>مرتبطة بـ</b><span>${esc(t.link_label||'عامة')}</span><b>أنشأها</b><span>${esc(t.creator_name)}</span><b>التفاصيل</b><span>${esc(t.details||'—')}</span><b>الملاحظات</b><span>${esc(t.notes||'—')}</span></div>${tkFiles(t,0)}<div class="row"><button class="btn sec" onclick="closeModal()">إغلاق</button></div>`)}
+/** مرفقات المهمة: فتح وطباعة لما يعرضه المتصفح، وتنزيل، وحذف لمن يعدّلها (أزرار type=button لأنها داخل نموذج التعديل) */
+function tkFiles(t,edit){const fl=t.files||[];if(!fl.length)return '';
+  return `<div class="sub"><h3>المرفقات (${fl.length})</h3>${tbl(['الملف','الحجم','التاريخ',''],fl.map(f=>`<tr><td>${esc(f.name)}</td><td>${kb(f.size)}</td><td>${esc(String(f.created_at||'').slice(0,10))}</td><td style="white-space:nowrap">${canView(f.mime)?`<button type="button" class="btn sm" onclick="viewFile(${Number(f.id)})">فتح</button> `:''}<button type="button" class="btn sm sec" onclick="dl(${Number(f.id)})">تنزيل</button>${edit?` <button type="button" class="btn sm bad" onclick="taskFileDel(this,${Number(f.id)},${Number(t.id)})">حذف</button>`:''}</td></tr>`))}</div>`}
+async function taskFileDel(el,fid,tid){if(!confirm('حذف المرفق من المهمة؟'))return;
+  try{await once('tkf'+fid,()=>api('tasks.deleteFile',{id:Number(fid)}))}catch(e){alert(e.message);return}
+  const t=TASKS[Number(tid)];if(t)t.files=(t.files||[]).filter(f=>Number(f.id)!==Number(fid));const tr=el.closest('tr');if(tr)tr.remove();toast('حُذف المرفق')}
 function taskForm(t,init){const users=L.taskUsers||[],ed=!!t;
   const f=[{k:'title',label:'عنوان المهمة',req:1,wide:1},{k:'assignee_id',label:'المسؤول',type:'select',options:users.map(u=>({v:u.id,l:u.name}))},{k:'due',label:'تاريخ الاستحقاق',type:'date'},
     {k:'priority',label:'الأولوية',type:'select',options:L.taskPriorities||[]},{k:'status',label:'الحالة',type:'select',options:L.taskStatuses||[]},
     {k:'link_type',label:'مرتبطة بـ',type:'select',options:Object.keys(TASK_LINK_L).map(k=>({v:k,l:TASK_LINK_L[k]}))},{k:'link_id',label:'رقم السجل المرتبط (رمز المشروع، رقم المتبرع…)',type:'number'},
-    {k:'details',label:'التفاصيل',type:'textarea'},{k:'notes',label:'الملاحظات',type:'textarea'}];
+    {k:'details',label:'التفاصيل',type:'textarea'},{k:'notes',label:'الملاحظات',type:'textarea'},{k:'attachments',label:ed?'إرفاق ملفات جديدة':'المرفقات',type:'files'}];
   const cur=ed?Object.assign({},t):Object.assign({assignee_id:ME.id,priority:(L.taskPriorities||[])[0],status:(L.taskStatuses||[])[0]},init||{});
   const del=ed&&t.can_archive?`<div class="row" style="margin-top:8px"><button type="button" class="btn sm bad" onclick="taskDel(${Number(t.id)})">حذف المهمة</button></div>`:'';
-  const meta=ed?`<div class="who" style="margin-bottom:8px">أنشأها ${esc(t.creator_name)}${t.created_at?' في '+esc(String(t.created_at).slice(0,10)):''}${t.link_label?' — '+esc(t.link_label):''}</div>`:'<div class="note">اترك «مرتبطة بـ» فارغة للمهمة العامة.</div>';
+  const meta=(ed?`<div class="who" style="margin-bottom:8px">أنشأها ${esc(t.creator_name)}${t.created_at?' في '+esc(String(t.created_at).slice(0,10)):''}${t.link_label?' — '+esc(t.link_label):''}</div>`:'<div class="note">اترك «مرتبطة بـ» فارغة للمهمة العامة.</div>')+'<div class="hint">🔒 لا يرى المهمة إلا أنت والمسؤول عنها.</div>';
   openForm(ed?'تعديل مهمة':'مهمة جديدة',f,cur,async d=>{
     if(!d.link_type){d.link_type='';d.link_id=''}
-    if(ed){await api('tasks.update',{id:Number(t.id),data:d});toast('حُفظت المهمة')}else{await api('tasks.create',{data:d});toast(String(d.assignee_id||'')===String(ME.id)||!d.assignee_id?'أُضيفت المهمة':'أُضيفت المهمة وأُشعر المسؤول')}
-    taskBack()},meta,del)}
+    if(ed){const files=d.attachments;delete d.attachments;await api('tasks.update',{id:Number(t.id),data:d});
+      if(files&&files.length){await api('tasks.upload',{id:Number(t.id),files});toast('حُفظت المهمة وأُرفقت الملفات')}else toast('حُفظت المهمة')}
+    else{await api('tasks.create',{data:d});toast(String(d.assignee_id||'')===String(ME.id)||!d.assignee_id?'أُضيفت المهمة':'أُضيفت المهمة وأُشعر المسؤول')}
+    taskBack()},meta,(ed?tkFiles(t,1):'')+del)}
 function taskBack(){const b=Object.assign({},TASK_BACK);TASK_BACK.k='';TASK_BACK.id=0;
   if(b.k==='project'){openProject(b.id);return}if(b.k==='donor'){openDonor(b.id);return}
   if((location.hash||'').slice(1)==='tasks')go('tasks');else closeModal()}
